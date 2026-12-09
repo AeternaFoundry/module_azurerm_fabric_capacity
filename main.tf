@@ -11,5 +11,15 @@ resource "azurerm_fabric_capacity" "fabric_capacities" {
     name = each.value.sku.name
     tier = each.value.sku.tier
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 
