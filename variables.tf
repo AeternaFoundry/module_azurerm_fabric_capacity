@@ -46,6 +46,14 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.fabric_capacities : (
+        length(trimspace(v.location)) > 0
+      )
+    ])
+    error_message = "must not be empty"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.fabric_capacities : (
         length(v.resource_group_name) <= 90
       )
     ])
@@ -81,7 +89,7 @@ EOT
         contains(["F2", "F4", "F8", "F16", "F32", "F64", "F128", "F256", "F512", "F1024", "F2048"], v.sku.name)
       )
     ])
-    error_message = "must be one of: F2, F4, F8, F16, F32, F64, F128, F256, F512, F1024, F2048"
+    error_message = "must be one of: \"F2\", \"F4\", \"F8\", \"F16\", \"F32\", \"F64\", \"F128\", \"F256\", \"F512\", \"F1024\", \"F2048\""
   }
   validation {
     condition = alltrue([
@@ -89,7 +97,7 @@ EOT
         contains(["Fabric"], v.sku.tier)
       )
     ])
-    error_message = "must be one of: Fabric"
+    error_message = "must be one of: \"Fabric\""
   }
   validation {
     condition = alltrue([
@@ -107,6 +115,6 @@ EOT
     ])
     error_message = "[from tags.Validate: invalid when len(value) > 50]"
   }
-  # Note: 4 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  # Note: 3 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
